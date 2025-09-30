@@ -4,6 +4,7 @@ import { Draggable } from 'react-beautiful-dnd';
 import type { Activity } from '../../types';
 import { useActivityStore } from '../../stores/activityStore';
 import { cn } from '../../utils/cn';
+import {ScheduleBuilder} from '../schedule/ScheduleBuilder';
 
 interface ActivityCardProps {
   activity: Activity;
@@ -24,6 +25,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
 }) => {
   const { toggleFavoriteActivity, favoriteActivities } = useActivityStore();
   const isFavorite = favoriteActivities.includes(activity.id);
+  const { istoDraggable } = ScheduleBuilder;
 
   const cardContent = (
     <motion.div
@@ -192,6 +194,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
               snapshot.isDragging && 'rotate-3 scale-105 shadow-2xl z-50',
               'transition-all duration-200'
             )}
+            isDragDisabled={!istoDraggable}
           >
             {cardContent}
           </div>

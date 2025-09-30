@@ -13,7 +13,7 @@ import { format } from 'date-fns';
 const ScheduleBuilder: React.FC = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<'schedule' | 'map'>('schedule');
-  
+  const istoDraggable = true; 
   const {
     currentPlan,
     currentWeekend,
@@ -73,9 +73,16 @@ const ScheduleBuilder: React.FC = () => {
 
     return (
       <div key={scheduledActivity.id} className="relative group">
+        {getTotalEstimatedCost() > 150 && (
+          <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">
+            Budget Exceeded
+          </div>
+        )}
+
         <ActivityCard
           activity={activity}
-          isDraggable={true}
+          istoDraggable={getTotalEstimatedCost() <= 150 ? istoDraggable : false}
+
           className="mb-2"
         />
         
@@ -318,6 +325,7 @@ const ScheduleBuilder: React.FC = () => {
                 <InteractiveMap
                   activities={currentPlan.activities}
                   showRoute={true}
+                  showMap={true}
                   showNearbyPlaces={true}
                   height="300px"
                   className="rounded-lg"
